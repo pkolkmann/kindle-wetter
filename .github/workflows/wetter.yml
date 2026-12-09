@@ -1,0 +1,25 @@
+name: Wetterbild erzeugen
+on:
+  schedule:
+    # Zeiten in UTC: 05:15, 11:15, 16:15 (Winter = 06:15, 12:15, 17:15 Uhr deutscher Zeit)
+    - cron: "15 5,11,16 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  bild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python wetter.py --out docs/wetter.png
+      - name: Bild speichern
+        run: |
+          git config user.name "wetter-bot"
+          git config user.email "wetter-bot@users.noreply.github.com"
+          git add docs/wetter.png
+          git commit -m "Wetterbild aktualisiert" || echo "keine Änderung"
+          git push
