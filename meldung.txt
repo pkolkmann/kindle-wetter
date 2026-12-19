@@ -1,0 +1,3 @@
+# Diese Zeile steht unten auf dem Kindle. Zeilen mit # werden ignoriert.
+# Datei leer lassen (nur #-Zeilen), dann erscheint keine Meldung.
+Wellkumme, leeve Kölsche
