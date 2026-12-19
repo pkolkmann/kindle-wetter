@@ -3,9 +3,18 @@ on:
   schedule:
     # Zeiten in UTC: 05:15, 11:15, 16:15 (Winter = 06:15, 12:15, 17:15 Uhr deutscher Zeit)
     - cron: "15 5,11,16 * * *"
+  # Sofort neu zeichnen, wenn Tipps, Meldung oder Programm geändert werden
+  push:
+    paths:
+      - "tipps.md"
+      - "meldung.txt"
+      - "wetter.py"
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: wetterbild
+  cancel-in-progress: false
 jobs:
   bild:
     runs-on: ubuntu-latest
@@ -20,6 +29,7 @@ jobs:
         run: |
           git config user.name "wetter-bot"
           git config user.email "wetter-bot@users.noreply.github.com"
-          git add docs/wetter.png
+          git add docs/
           git commit -m "Wetterbild aktualisiert" || echo "keine Änderung"
+          git pull --rebase
           git push
